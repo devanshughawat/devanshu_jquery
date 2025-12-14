@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+    	i{
+    		position: relative;
+    		right: 30px;
+    		margin-top: 5px;
+    	}
+    </style>
+</head>
+<body>
+     
+    <form>
+    	Email    : <input type="email" id="email" >
+    	<p id="etext"></p>
+    	Password : <input type="password" id="pass"><i class="bi bi-eye-fill" id="eyeicon"></i>
+    	<p id="pwdtext"></p>
+
+    	<button id="btn">Submit</button>
+
+
+    </form>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+   
+<script>
+
+
+	//Email  validation
+	$(document).ready(function(){
+
+		$("#email").keyup(function(){
+
+			let edata = $("#email").val()
+
+            let emailregex = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/ 
+
+            if(emailregex.test(edata)){
+            	$("#etext").html("<font color='green'>Valid</font")
+            }else{
+            	$("#etext").html("<font color='red'>InValid</font")
+
+            }
+
+
+		})
+	})
+
+
+	//Password  validation
+	$(document).ready(function(){
+
+		$("#pass").keyup(function(){
+
+			let data = $("#pass").val()
+
+            let pwdregex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
+
+            if(pwdregex.test(data)){
+            	$("#pwdtext").html("<font color='green'>Valid</font")
+            }else{
+            	$("#pwdtext").html("<font color='red'>InValid</font")
+
+            }
+
+
+		})
+	})
+   	
+    //show or hide
+   	$(document).ready(function(){
+
+   		$("#btn").click(function(){
+   			alert("Your info is Submitted..")
+   		})
+   	})
+
+   	$(document).ready(function(){
+
+		$("#eyeicon").click(function(){
+
+			
+
+			let valuetype = $("#pass").attr("type")
+
+		    if(valuetype==="password"){
+			   $("#pass").attr("type","text")
+			   $("#eyeicon").removeClass("bi bi-eye-fill")
+			   $("#eyeicon").addClass("bi bi-eye-slash-fill")
+
+		    }
+		    else{
+		    	$("#pass").attr("type","password")
+		    	$("#eyeicon").removeClass("bi bi-eye-slash-fill")
+			    $("#eyeicon").addClass("bi bi-eye-fill")
+
+		    }
+
+		})
+	})
+
+
+</script>
+</body>
+</html>
